@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>My To-Do List</h1>
+
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+const input = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const taskList = document.getElementById("taskList");
+
+// Add Task
+addBtn.addEventListener("click", () => {
+    const task = input.value.trim();
+
+    if (task === "") {
+        alert("Enter a task!");
+        return;
+    }
+
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+        <span class="task-name">${task}</span>
+        <div class="btn-group">
+            <button class="complete-btn">Complete</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+    `;
+
+    // Complete Action
+    li.querySelector(".complete-btn").addEventListener("click", () => {
+        li.querySelector(".task-name").classList.toggle("completed");
+    });
+
+    // Delete Action
+    li.querySelector(".delete-btn").addEventListener("click", () => {
+        li.remove();
+    });
+
+    taskList.appendChild(li);
+    input.value = "";
+});
+
+
+
+
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f4ff;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    background: #fff;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+    color: #4a3aff;
+    margin-bottom: 20px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 15px;
+    font-size: 16px;
+}
+
+button {
+    padding: 15px 25px;
+    background: #4a3aff;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f7fafd;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-name {
+    font-size: 20px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.complete-btn {
+    background: #1eae41;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background: #e02121;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
